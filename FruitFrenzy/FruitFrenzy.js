@@ -11,7 +11,7 @@
 
 // "click": slice with single mouse clicks (works right now, for testing game.js)
 // "blade": use Franklin's hitsCircle() from blade.js
-const HIT_MODE = "click";
+const HIT_MODE = "blade";
 
 let lastMillis = 0;
 
@@ -45,16 +45,7 @@ function draw() {
 }
 
 function mousePressed() {
-  if (HIT_MODE === "blade") bladeMousePressed();
-  else recordClick(mouseX, mouseY);
-}
-
-function mouseDragged() {
-  if (HIT_MODE === "blade") bladeMouseDragged();
-}
-
-function mouseReleased() {
-  if (HIT_MODE === "blade") bladeMouseReleased();
+  if (HIT_MODE === "click") recordClick(mouseX, mouseY);
 }
 
 function keyPressed() {
