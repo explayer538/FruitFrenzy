@@ -16,7 +16,7 @@ const HIT_MODE = "blade";
 let lastMillis = 0;
 
 function setup() {
-  createCanvas(800, 600);
+  createCanvas(windowWidth, windowHeight);
   resetGame();
   lastMillis = millis();
 }
@@ -27,11 +27,14 @@ function draw() {
   lastMillis = now;
   dt = applyTestTimeScale(dt);           // slow motion / pause (test_controls.js)
 
+  // While paused the game does not update at all, so nothing moves and
+  // nothing can be sliced. The blade keeps following the cursor, so the
+  // first frame after unpausing does not draw one long slice line.
   if (HIT_MODE === "blade") {
-    updateBlade(dt);
-    updateGame(dt, hitsCircle);
+    if (!testPaused) updateBlade(dt);
+    if (!testPaused) updateGame(dt, hitsCircle);
   } else {
-    updateGame(dt, clickHitsCircle);
+    if (!testPaused) updateGame(dt, clickHitsCircle);
   }
   endClickFrame();
 
@@ -43,7 +46,9 @@ function draw() {
   }
   drawTestOverlay();
 }
-
+function  windowResized(){
+  resizeCanvas(windowWidth, windowHeight);
+}
 function mousePressed() {
   if (HIT_MODE === "click") recordClick(mouseX, mouseY);
 }

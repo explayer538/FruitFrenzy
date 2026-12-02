@@ -59,16 +59,15 @@ function applyTestTimeScale(dt) {
 function handleTestKeys(k) {
   k = k.toLowerCase();
   if (k === "r") resetGame();
-  if (k === "d") gameState.debug = !gameState.debug;
-  if (k === "s") testSlowMotion = !testSlowMotion;
+  //if (k === "s") testSlowMotion = !testSlowMotion;
   if (k === "p") testPaused = !testPaused;
-  if (k === "f") launchObject("fruit");
-  if (k === "b") launchObject("bomb");
+//  if (k === "f") launchObject("fruit");
+  //if (k === "b") launchObject("bomb");
   if (k === "t") gameState.elapsed += 30;
-  if (k === "1") launchObject("mushroom");
-  if (k === "2") launchObject("ginger");
-  if (k === "3") launchObject("habanero");
-  if (k === "4") launchObject("banana");
+ // if (k === "1") launchObject("mushroom");
+ // if (k === "2") launchObject("ginger");
+ // if (k === "3") launchObject("habanero");
+//  if (k === "4") launchObject("banana");
 }
 
 function drawTestOverlay() {
@@ -78,7 +77,8 @@ function drawTestOverlay() {
   fill(220);
   textSize(13);
   textAlign(RIGHT, BOTTOM);
-  let status = "R restart  D debug  S slow  P pause  F fruit  B bomb  T +30s  1-4 specials";
+  let status = "R restart   P pause   T +30s ";
+  let adminStatus = "R restart  D debug  S slow  P pause  F fruit  B bomb  T +30s  1-4 specials";
   if (testSlowMotion) status = "[SLOW]  " + status;
   if (testPaused) status = "[PAUSED]  " + status;
   status = "[" + HIT_MODE + " mode]  " + status;
